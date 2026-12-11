@@ -11,16 +11,16 @@
   <link rel="icon" type="image/png" href="assets/img/onotrak/onotrak_logo_short_crop_nobg.png">
 
   <!-- Primary Meta Tags -->
-  <title>Pandy Kartono — Frontend &amp; Mobile Developer | ONOTRAK</title>
+  <title>Pandy Kartono — Head of IT &amp; Full-Stack Developer | ONOTRAK</title>
   <meta name="title" content="ONOTRAK - Bringing Code to Life">
   <meta name="description"
-    content="Pandy Kartono — Head of IT & Frontend Developer specializing in React Native, React.js and Next.js. Building Android, iOS and web products.">
+    content="Pandy Kartono — Head of IT &amp; Lead Full-Stack Developer. Building web and mobile products with React, Next.js and React Native, plus backend with Go and Laravel.">
 
   <!-- Open Graph / Facebook / WhatsApp -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="http://onotrak.github.io/">
   <meta property="og:title" content="ONOTRAK - Bringing Code to Life">
-  <meta property="og:description" content="IT - Developer">
+  <meta property="og:description" content="Head of IT &amp; Full-Stack Developer">
   <meta property="og:image" content="http://onotrak.github.io/assets/img/onotrak/onotrak_logo_full.png">
   <meta property="og:image:alt" content="onotrak-logo">
 
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="http://onotrak.github.io/">
   <meta name="twitter:title" content="ONOTRAK - Bringing Code to Life">
-  <meta name="twitter:description" content="IT - Developer">
+  <meta name="twitter:description" content="Head of IT &amp; Full-Stack Developer">
   <meta name="twitter:image" content="http://onotrak.github.io/assets/img/onotrak/onotrak_logo_full.png">
 
   <!-- Google tag (gtag.js) - GA4 Direct -->
@@ -63,7 +63,7 @@
 </head>
 
 <body id="page-top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <div class="progress" id="progress"></div>
 
   <!-- Google Tag Manager (noscript) -->
@@ -78,13 +78,17 @@
         <span>Pandy<b>.</b>Kartono</span>
       </a>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skill">Tools</a>
-        <a href="#work">Experience</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#skill" data-i18n="nav_tools">Tools</a>
+        <a href="#work" data-i18n="nav_work">Experience</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
       <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch language">
+          <i class="fas fa-language" style="font-size:1.1rem"></i>
+          <span><b class="on" id="langEN">EN</b><span class="sep"> / </span><b class="off" id="langID">ID</b></span>
+        </button>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
           <i class="fas fa-moon" id="themeIcon"></i>
         </button>
@@ -102,18 +106,21 @@
       <div class="grid-bg"></div>
       <div class="container hero-inner">
         <div>
-          <span class="badge reveal"><i></i> Head of IT @ PT Mitra Solusi Lelang</span>
+          <span class="badge reveal"><i></i> <span data-i18n="badge">Head of IT @ PT Mitra Solusi Lelang</span></span>
           <h1 class="reveal" style="--d:80ms">
             Bringing <span class="grad-text">Code</span><br>to Life.
           </h1>
-          <p class="role reveal" style="--d:160ms">
-            Hi, I'm <strong>Pandy Kartono</strong> — a <strong class="typed" id="typed">Frontend Developer</strong>
-            building fast, polished apps for mobile and web.
+          <div class="role-line reveal" style="--d:140ms"><span class="prompt">&gt;</span><span class="typed"
+              id="typed">Head of IT</span></div>
+          <p class="role reveal" style="--d:180ms" data-i18n="hero_text">
+            Hi, I'm <strong>Pandy Kartono</strong>. I lead IT end-to-end and build web and mobile products, from idea
+            to production.
           </p>
           <div class="cta reveal" style="--d:240ms">
-            <a class="btn btn-primary" href="#projects">View my work <i class="fas fa-arrow-right"></i></a>
+            <a class="btn btn-primary" href="#projects"><span data-i18n="cta_work">View my work</span> <i
+                class="fas fa-arrow-right"></i></a>
             <a class="btn btn-ghost" href="assets/file/CV_PandyKartono.pdf" target="_blank" rel="noopener">
-              <i class="fas fa-file-pdf"></i> Download CV</a>
+              <i class="fas fa-file-pdf"></i> <span data-i18n="cta_cv">Download CV</span></a>
           </div>
           <div class="socials reveal" style="--d:320ms">
             <a class="icon-btn" href="https://github.com/onotrak" target="_blank" rel="noopener" aria-label="GitHub"><i
@@ -131,13 +138,11 @@
 
         <div class="hero-card reveal" style="--d:200ms">
           <img src="assets/img/onotrak/onotrak_formal.png" alt="Portrait of Pandy Kartono">
-          <div class="float-chip c1"><i class="fab fa-react"></i>
-            <div>React Native<small>Android &amp; iOS</small>
-            </div>
+          <div class="float-chip c1"><i class="fas fa-sitemap"></i>
+            <div>Head of IT<small data-i18n="chip1">Solo IT department</small></div>
           </div>
-          <div class="float-chip c2"><i class="fas fa-code"></i>
-            <div>Next.js<small>Web apps</small>
-            </div>
+          <div class="float-chip c2"><i class="fas fa-layer-group"></i>
+            <div>Full-Stack<small>Web · Mobile · Backend</small></div>
           </div>
         </div>
       </div>
@@ -146,33 +151,84 @@
 
     <!-- About -->
     <section id="about">
-      <div class="container about-grid">
-        <div class="about-copy reveal">
-          <span class="eyebrow">About me</span>
-          <h2 class="section-title" style="margin-bottom:1.4rem">Crafting products people enjoy using.</h2>
-          <p>
-            I'm a <strong>Frontend Developer</strong> specializing in <strong>React Native</strong> for Android and iOS
-            apps, and <strong>React.js</strong> &amp; <strong>Next.js</strong> for the web. I'm highly motivated to keep
-            growing and confident in my ability to contribute to innovative systems.
-          </p>
-          <p>
-            I can build complete systems from the ground up, or ship new features and modules inside existing
-            platforms together with my team.
-          </p>
-          <div class="focus-list">
-            <span class="pill">React Native</span><span class="pill">React.js</span><span class="pill">Next.js</span>
-            <span class="pill">TypeScript</span><span class="pill">Team Leadership</span>
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <span class="eyebrow" data-i18n="about_eyebrow">About me</span>
+            <h2 class="section-title" style="margin-bottom:1.4rem" data-i18n="about_title">From code to company-wide IT.
+            </h2>
+            <p data-i18n="about_p1">
+              I'm the <strong>Head of IT</strong> at PT Mitra Solusi Lelang, where I run the entire IT department on my
+              own: building new features, fixing bugs, providing support, and covering the company's day-to-day
+              technology needs.
+            </p>
+            <p data-i18n="about_p2">
+              My foundation is <strong>frontend and mobile</strong> — <strong>React Native</strong> for Android and iOS,
+              and <strong>React.js</strong> and <strong>Next.js</strong> for the web. Today I work across the whole
+              stack as a <strong>full-stack developer</strong>, including backend work in <strong>Go</strong> and
+              <strong>Laravel</strong>.
+            </p>
+            <p data-i18n="about_p3">
+              My focus is software and systems. Hands-on hardware and server infrastructure is an area I'm still
+              growing into.
+            </p>
+            <div class="focus-list">
+              <span class="pill">Head of IT</span><span class="pill">Full-Stack</span>
+              <span class="pill">React Native</span><span class="pill">React.js</span><span class="pill">Next.js</span>
+              <span class="pill">Go</span><span class="pill">Laravel</span><span class="pill">TypeScript</span>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat reveal" style="--d:60ms"><b id="statYears" data-count="8" data-suffix="+">0</b><span
+                data-i18n="stat_years">Years of experience</span></div>
+            <div class="stat reveal" style="--d:120ms"><b id="statProjects" data-count="8" data-suffix="+">0</b><span
+                data-i18n="stat_projects">Highlighted projects</span></div>
+            <div class="stat reveal" style="--d:180ms"><b id="statCompanies" data-count="7">0</b><span
+                data-i18n="stat_companies">Companies</span></div>
+            <div class="stat reveal" style="--d:240ms"><b id="statTools" data-count="20">0</b><span
+                data-i18n="stat_tools">Tools &amp; technologies</span></div>
           </div>
         </div>
-        <div class="stats">
-          <div class="stat reveal" style="--d:60ms"><b data-count="7" data-suffix="+">0</b><span>Years of
-              experience</span>
+
+        <!-- Scope of responsibilities -->
+        <div class="scope">
+          <div class="reveal">
+            <span class="eyebrow" data-i18n="scope_eyebrow">Responsibilities</span>
+            <h2 class="section-title" data-i18n="scope_title">What I handle as Head of IT</h2>
+            <p class="section-sub" data-i18n="scope_sub">I'm the only person in the IT department, so I cover the full
+              software lifecycle and everyday IT needs.</p>
           </div>
-          <div class="stat reveal" style="--d:120ms"><b data-count="8" data-suffix="+">0</b><span>Highlighted
-              projects</span>
-          </div>
-          <div class="stat reveal" style="--d:180ms"><b data-count="10">0</b><span>Roles &amp; companies</span></div>
-          <div class="stat reveal" style="--d:240ms"><b data-count="20">0</b><span>Tools &amp; technologies</span>
+          <div class="scope-grid">
+            <div class="scope-card reveal" style="--d:0ms">
+              <div class="ico"><i class="fas fa-puzzle-piece"></i></div>
+              <h3 data-i18n="s1_t">New feature development</h3>
+              <p data-i18n="s1_d">Planning, designing and shipping new features and modules across web and mobile
+                platforms.</p>
+            </div>
+            <div class="scope-card reveal" style="--d:70ms">
+              <div class="ico"><i class="fas fa-bug"></i></div>
+              <h3 data-i18n="s2_t">Bug fixing &amp; support</h3>
+              <p data-i18n="s2_d">Investigating issues, shipping fixes quickly, and supporting users and internal
+                teams.</p>
+            </div>
+            <div class="scope-card reveal" style="--d:140ms">
+              <div class="ico"><i class="fas fa-headset"></i></div>
+              <h3 data-i18n="s3_t">IT needs &amp; tooling</h3>
+              <p data-i18n="s3_d">Handling the company's day-to-day IT requests, tools, accounts and technical
+                needs.</p>
+            </div>
+            <div class="scope-card reveal" style="--d:210ms">
+              <div class="ico"><i class="fas fa-tasks"></i></div>
+              <h3 data-i18n="s4_t">Planning &amp; delivery</h3>
+              <p data-i18n="s4_d">Turning business requirements into clear tasks, setting priorities, and owning
+                delivery end-to-end.</p>
+            </div>
+            <div class="scope-card growing reveal" style="--d:280ms">
+              <div class="ico"><i class="fas fa-server"></i></div>
+              <h3 data-i18n="s5_t">Currently growing: servers &amp; hardware</h3>
+              <p data-i18n="s5_d">Expanding into server infrastructure and hardware management. My hands-on
+                experience here is still limited.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -183,11 +239,13 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Selected work</span>
-            <h2 class="section-title">Highlight Projects</h2>
-            <p class="section-sub">A selection of mobile and web products I've helped design, build and ship.</p>
+            <span class="eyebrow" data-i18n="proj_eyebrow">Selected work</span>
+            <h2 class="section-title" data-i18n="proj_title">Highlighted Projects</h2>
+            <p class="section-sub" data-i18n="proj_sub">A selection of mobile and web products I've helped build and
+              ship.</p>
           </div>
-          <a href="projects.html" class="btn btn-ghost">See more projects <i class="fas fa-arrow-right"></i></a>
+          <a href="projects.html" class="btn btn-ghost"><span data-i18n="proj_more">See more projects</span> <i
+              class="fas fa-arrow-right"></i></a>
         </div>
         <div class="projects-grid" id="projects-list"></div>
       </div>
@@ -198,9 +256,9 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Toolbox</span>
-            <h2 class="section-title">Tools I work with</h2>
-            <p class="section-sub">Frameworks, platforms and services I rely on every day.</p>
+            <span class="eyebrow" data-i18n="tools_eyebrow">Toolbox</span>
+            <h2 class="section-title" data-i18n="tools_title">Tools I work with</h2>
+            <p class="section-sub" data-i18n="tools_sub">Frameworks, platforms and services I rely on every day.</p>
           </div>
         </div>
         <div class="skills-grid" id="skills-list"></div>
@@ -212,11 +270,11 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Career</span>
-            <h2 class="section-title">Work History</h2>
+            <span class="eyebrow" data-i18n="work_eyebrow">Career</span>
+            <h2 class="section-title" data-i18n="work_title">Work History</h2>
           </div>
           <a href="assets/file/CV_PandyKartono.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-            <i class="fas fa-file-pdf"></i> Download CV</a>
+            <i class="fas fa-file-pdf"></i> <span data-i18n="cta_cv">Download CV</span></a>
         </div>
         <ul class="timeline" id="work-timeline"></ul>
       </div>
@@ -226,12 +284,13 @@
     <section id="contact">
       <div class="container">
         <div class="contact-cta reveal">
-          <span class="eyebrow">Contact</span>
-          <h2>Let's build something <span class="grad-text">great</span> together.</h2>
-          <p>Have a project in mind or just want to say hi? My inbox is always open.</p>
+          <span class="eyebrow" data-i18n="contact_eyebrow">Contact</span>
+          <h2 data-i18n="contact_title">Let's build something <span class="grad-text">great</span> together.</h2>
+          <p data-i18n="contact_sub">Have a project in mind, a question, or just want to say hi? My inbox is always
+            open.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="mailto:vd.onotrak@gmail.com"><i class="fas fa-envelope"></i> Send an
-              email</a>
+            <a class="btn btn-primary" href="mailto:vd.onotrak@gmail.com"><i class="fas fa-envelope"></i> <span
+                data-i18n="contact_mail">Send an email</span></a>
             <a class="btn btn-ghost" href="https://wa.me/6285729249397" target="_blank" rel="noopener"><i
                 class="fab fa-whatsapp"></i> WhatsApp</a>
           </div>
@@ -244,8 +303,7 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <span>&copy; <span id="year">2025</span> onotrak. All rights reserved.</span>
-      <!-- <span>Built with <i class="fas fa-heart" style="color:#f43f5e"></i> in Purworejo, Indonesia</span> -->
+      <span>&copy; <span id="year">2025</span> onotrak. <span data-i18n="rights">All rights reserved.</span></span>
     </div>
   </footer>
 
@@ -253,46 +311,142 @@
       class="fas fa-arrow-up"></i></button>
 
   <script>
+    /* ===================== TRANSLATIONS ===================== */
+    const I18N = {
+      en: {
+        skip: "Skip to content",
+        nav_about: "About", nav_projects: "Projects", nav_tools: "Tools", nav_work: "Experience", nav_contact: "Contact",
+        badge: "Head of IT @ PT Mitra Solusi Lelang",
+        hero_text: "Hi, I'm <strong>Pandy Kartono</strong>. I lead IT end-to-end and build web and mobile products, from idea to production.",
+        cta_work: "View my work", cta_cv: "Download CV",
+        chip1: "Solo IT department",
+        about_eyebrow: "About me",
+        about_title: "From code to company-wide IT.",
+        about_p1: "I'm the <strong>Head of IT</strong> at PT Mitra Solusi Lelang, where I run the entire IT department on my own: building new features, fixing bugs, providing support, and covering the company's day-to-day technology needs.",
+        about_p2: "My foundation is <strong>frontend and mobile</strong> — <strong>React Native</strong> for Android and iOS, and <strong>React.js</strong> and <strong>Next.js</strong> for the web. Today I work across the whole stack as a <strong>full-stack developer</strong>, including backend work in <strong>Go</strong> and <strong>Laravel</strong>.",
+        about_p3: "My focus is software and systems. Hands-on hardware and server infrastructure is an area I'm still growing into.",
+        stat_years: "Years of experience", stat_projects: "Highlighted projects", stat_companies: "Companies", stat_tools: "Tools & technologies",
+        scope_eyebrow: "Responsibilities",
+        scope_title: "What I handle as Head of IT",
+        scope_sub: "I'm the only person in the IT department, so I cover the full software lifecycle and everyday IT needs.",
+        s1_t: "New feature development", s1_d: "Planning, designing and shipping new features and modules across web and mobile platforms.",
+        s2_t: "Bug fixing & support", s2_d: "Investigating issues, shipping fixes quickly, and supporting users and internal teams.",
+        s3_t: "IT needs & tooling", s3_d: "Handling the company's day-to-day IT requests, tools, accounts and technical needs.",
+        s4_t: "Planning & delivery", s4_d: "Turning business requirements into clear tasks, setting priorities, and owning delivery end-to-end.",
+        s5_t: "Currently growing: servers & hardware", s5_d: "Expanding into server infrastructure and hardware management. My hands-on experience here is still limited.",
+        proj_eyebrow: "Selected work", proj_title: "Highlighted Projects",
+        proj_sub: "A selection of mobile and web products I've helped build and ship.",
+        proj_more: "See more projects",
+        tools_eyebrow: "Toolbox", tools_title: "Tools I work with",
+        tools_sub: "Frameworks, platforms and services I rely on every day.",
+        work_eyebrow: "Career", work_title: "Work History",
+        contact_eyebrow: "Contact",
+        contact_title: "Let's build something <span class=\"grad-text\">great</span> together.",
+        contact_sub: "Have a project in mind, a question, or just want to say hi? My inbox is always open.",
+        contact_mail: "Send an email",
+        rights: "All rights reserved.",
+        // dynamic
+        current: "Current", visit: "Visit site", mobileApp: "Mobile application", mobileTag: "Android & iOS", webTag: "Web",
+        c_email: "Email", c_phone: "Phone / WhatsApp", c_loc: "Location",
+        aria_lang: "Switch language to Indonesian", aria_theme: "Toggle light/dark theme", aria_menu: "Open menu", aria_top: "Back to top",
+        meta_desc: "Pandy Kartono — Head of IT & Lead Full-Stack Developer. Building web and mobile products with React, Next.js and React Native, plus backend with Go and Laravel.",
+        doc_title: "Pandy Kartono — Head of IT & Full-Stack Developer | ONOTRAK",
+        roles: ["Head of IT", "Lead Full-Stack Developer", "React Native Engineer", "Frontend Developer"],
+      },
+      id: {
+        skip: "Lewati ke konten",
+        nav_about: "Tentang", nav_projects: "Proyek", nav_tools: "Tools", nav_work: "Pengalaman", nav_contact: "Kontak",
+        badge: "Head of IT di PT Mitra Solusi Lelang",
+        hero_text: "Halo, saya <strong>Pandy Kartono</strong>. Saya memimpin IT secara end-to-end dan membangun produk web serta mobile, dari ide hingga rilis.",
+        cta_work: "Lihat karya saya", cta_cv: "Unduh CV",
+        chip1: "Mengelola IT secara mandiri",
+        about_eyebrow: "Tentang saya",
+        about_title: "Dari kode hingga IT satu perusahaan.",
+        about_p1: "Saya <strong>Head of IT</strong> di PT Mitra Solusi Lelang, dan menjalankan seluruh departemen IT seorang diri: membangun fitur baru, memperbaiki bug, memberikan support, serta memenuhi kebutuhan teknologi harian perusahaan.",
+        about_p2: "Fondasi saya adalah <strong>frontend dan mobile</strong> — <strong>React Native</strong> untuk Android dan iOS, serta <strong>React.js</strong> dan <strong>Next.js</strong> untuk web. Kini saya bekerja di seluruh lapisan sistem sebagai <strong>full-stack developer</strong>, termasuk backend dengan <strong>Go</strong> dan <strong>Laravel</strong>.",
+        about_p3: "Fokus saya ada di software dan sistem. Pengelolaan hardware dan infrastruktur server secara langsung masih menjadi area yang sedang saya pelajari.",
+        stat_years: "Tahun pengalaman", stat_projects: "Proyek unggulan", stat_companies: "Perusahaan", stat_tools: "Tools & teknologi",
+        scope_eyebrow: "Tanggung jawab",
+        scope_title: "Yang saya tangani sebagai Head of IT",
+        scope_sub: "Saya satu-satunya orang di departemen IT, sehingga saya menangani seluruh siklus pengembangan software dan kebutuhan IT sehari-hari.",
+        s1_t: "Pengembangan fitur baru", s1_d: "Merencanakan, merancang, dan merilis fitur serta modul baru di platform web dan mobile.",
+        s2_t: "Perbaikan bug & support", s2_d: "Menelusuri masalah, merilis perbaikan dengan cepat, serta membantu pengguna dan tim internal.",
+        s3_t: "Kebutuhan IT & tooling", s3_d: "Menangani permintaan IT harian perusahaan, mulai dari tools, akun, hingga kebutuhan teknis lainnya.",
+        s4_t: "Perencanaan & delivery", s4_d: "Menerjemahkan kebutuhan bisnis menjadi task yang jelas, menentukan prioritas, dan bertanggung jawab atas delivery dari awal hingga akhir.",
+        s5_t: "Sedang dikembangkan: server & hardware", s5_d: "Memperluas kemampuan ke infrastruktur server dan manajemen hardware. Pengalaman langsung saya di bidang ini masih terbatas.",
+        proj_eyebrow: "Karya pilihan", proj_title: "Proyek Unggulan",
+        proj_sub: "Beberapa produk mobile dan web yang ikut saya bangun dan rilis.",
+        proj_more: "Lihat proyek lainnya",
+        tools_eyebrow: "Toolbox", tools_title: "Tools yang saya gunakan",
+        tools_sub: "Framework, platform, dan layanan yang saya andalkan setiap hari.",
+        work_eyebrow: "Karier", work_title: "Riwayat Pekerjaan",
+        contact_eyebrow: "Kontak",
+        contact_title: "Mari bangun sesuatu yang <span class=\"grad-text\">hebat</span> bersama.",
+        contact_sub: "Punya proyek, pertanyaan, atau sekadar ingin menyapa? Silakan hubungi saya kapan saja.",
+        contact_mail: "Kirim email",
+        rights: "Hak cipta dilindungi.",
+        // dynamic
+        current: "Saat ini", visit: "Kunjungi situs", mobileApp: "Aplikasi mobile", mobileTag: "Android & iOS", webTag: "Web",
+        c_email: "Email", c_phone: "Telepon / WhatsApp", c_loc: "Lokasi",
+        aria_lang: "Ganti bahasa ke Inggris", aria_theme: "Ganti tema terang/gelap", aria_menu: "Buka menu", aria_top: "Kembali ke atas",
+        meta_desc: "Pandy Kartono — Head of IT & Lead Full-Stack Developer. Membangun produk web dan mobile dengan React, Next.js, dan React Native, serta backend dengan Go dan Laravel.",
+        doc_title: "Pandy Kartono — Head of IT & Full-Stack Developer | ONOTRAK",
+        roles: ["Head of IT", "Lead Full-Stack Developer", "React Native Engineer", "Frontend Developer"],
+      },
+    };
+
     /* ===================== DATA ===================== */
+    const L = (en, id) => ({ en, id: id ?? en });
+
     const workHistory = [
-      { company: "PT Mitra Solusi Lelang", role: "Head of IT", date: "Nov 2025 - Current", img: "assets/img/projects/msl.png", current: true },
-      { company: "Kode Inovasi Teknologi", role: "Frontend Engineer", date: "Apr 2024 - Sep 2025", img: "assets/img/projects/codr.jpeg" },
-      { company: "PT Bank BTPN Tbk", role: "React Native Developer", date: "Jul 2023 - Jan 2024", img: "assets/img/projects/btpn.jpg" },
-      { company: "Codemasters", role: "Mentor / Trainer / Bootcamp Instructor", date: "May 2023 - Nov 2023", img: "assets/img/projects/codemasters.png" },
-      { company: "Kode Inovasi Teknologi", role: "Frontend Engineer", date: "Jan 2022 - May 2023", img: "assets/img/projects/codr.jpeg" },
-      { company: "Erloom Digital Venture", role: "Frontend Developer", date: "Feb 2021 - May 2023", img: "assets/img/projects/erloom.jpeg" },
-      { company: "Eidara Matadata Presisi", role: "Frontend Engineer", date: "May 2020 - Aug 2021", img: "assets/img/projects/eidara.jpeg" },
-      { company: "Marlin Booking", role: "Freelance Mobile Developer", date: "Jun 2020 - Dec 2020", img: "assets/img/projects/marlin.jpg" },
-      { company: "Erloom Digital Venture", role: "Freelance Mobile Developer", date: "May 2020 - Sep 2020", img: "assets/img/projects/erloom.jpeg" },
-      { company: "Marlin Booking", role: "Mobile Engineer", date: "Nov 2018 - Apr 2020", img: "assets/img/projects/marlin.jpg" },
+      {
+        company: "PT Mitra Solusi Lelang", role: L("Head of IT"), date: "Nov 2025 - Current", img: "assets/img/projects/msl.png", current: true,
+        desc: L(
+          "Running the whole IT department solo: new features, bug fixing, support and day-to-day IT needs.",
+          "Menjalankan seluruh departemen IT secara mandiri: fitur baru, perbaikan bug, support, dan kebutuhan IT harian."
+        ),
+      },
+      { company: "Kode Inovasi Teknologi", role: L("Frontend Engineer"), date: "Apr 2024 - Sep 2025", img: "assets/img/projects/codr.jpeg" },
+      { company: "PT Bank BTPN Tbk", role: L("React Native Developer"), date: "Jul 2023 - Jan 2024", img: "assets/img/projects/btpn.jpg" },
+      { company: "Codemasters", role: L("Mentor / Trainer / Bootcamp Instructor", "Mentor / Trainer / Instruktur Bootcamp"), date: "May 2023 - Nov 2023", img: "assets/img/projects/codemasters.png" },
+      { company: "Kode Inovasi Teknologi", role: L("Frontend Engineer"), date: "Jan 2022 - May 2023", img: "assets/img/projects/codr.jpeg" },
+      { company: "Erloom Digital Venture", role: L("Frontend Developer"), date: "Feb 2021 - May 2023", img: "assets/img/projects/erloom.jpeg" },
+      { company: "Eidara Matadata Presisi", role: L("Frontend Engineer"), date: "May 2020 - Aug 2021", img: "assets/img/projects/eidara.jpeg" },
+      { company: "Marlin Booking", role: L("Freelance Mobile Developer", "Mobile Developer Freelance"), date: "Jun 2020 - Dec 2020", img: "assets/img/projects/marlin.jpg" },
+      { company: "Erloom Digital Venture", role: L("Freelance Mobile Developer", "Mobile Developer Freelance"), date: "May 2020 - Sep 2020", img: "assets/img/projects/erloom.jpeg" },
+      { company: "Marlin Booking", role: L("Mobile Engineer"), date: "Nov 2018 - Apr 2020", img: "assets/img/projects/marlin.jpg" },
     ];
+    const MONTHS_ID = { May: "Mei", Aug: "Agu", Oct: "Okt", Dec: "Des" };
+    const fmtDate = (s, lang, currentLabel) => {
+      let out = s.replace("Current", currentLabel);
+      if (lang === "id") out = out.replace(/\b(May|Aug|Oct|Dec)\b/g, (m) => MONTHS_ID[m]);
+      return out;
+    };
 
     const projects = [
-      { title: "MSL (Mitra Solusi Lelang)", img: "assets/img/projects/msl.png", desc: "Web", link: "https://mslelang.co.id/", linkShow: "www.mslelang.co.id" },
-      { title: "Jenius Daya", img: "assets/img/projects/jenius-btpn.jpg", desc: "Android & iOS" },
-      { title: "Cititrans", img: "assets/img/projects/cititrans.png", desc: "Android & iOS", linkShow: "www.cititrans.co.id", link: "https://www.cititrans.co.id/" },
-      { title: "Toyota Trust", img: "assets/img/projects/toyota-trust.png", desc: "Web", link: "https://toyotatrust.astra.co.id/", linkShow: "www.toyotatrust.astra.co.id" },
-      { title: "FDC Dental Clinic", img: "assets/img/projects/fdc.png", desc: "Android & iOS" },
-      { title: "Rumah Siap Kerja", img: "assets/img/projects/rsk.png", desc: "Android & iOS" },
-      { title: "TOMAZZ", img: "assets/img/projects/tomazz.png", desc: "Web", link: "https://tomazz.co.id/", linkShow: "www.tomazz.co.id" },
-      { title: "Marlin Booking", img: "assets/img/projects/marlin2.png", desc: "Android & iOS" },
+      { title: "MSL (Mitra Solusi Lelang)", img: "assets/img/projects/msl.png", type: "web", link: "https://mslelang.co.id/", linkShow: "www.mslelang.co.id" },
+      { title: "Jenius Daya", img: "assets/img/projects/jenius-btpn.jpg", type: "mobile" },
+      { title: "Cititrans", img: "assets/img/projects/cititrans.png", type: "mobile", link: "https://www.cititrans.co.id/", linkShow: "www.cititrans.co.id" },
+      { title: "Toyota Trust", img: "assets/img/projects/toyota-trust.png", type: "web", link: "https://toyotatrust.astra.co.id/", linkShow: "www.toyotatrust.astra.co.id" },
+      { title: "FDC Dental Clinic", img: "assets/img/projects/fdc.png", type: "mobile" },
+      { title: "Rumah Siap Kerja", img: "assets/img/projects/rsk.png", type: "mobile" },
+      { title: "TOMAZZ", img: "assets/img/projects/tomazz.png", type: "web", link: "https://tomazz.co.id/", linkShow: "www.tomazz.co.id" },
+      { title: "Marlin Booking", img: "assets/img/projects/marlin2.png", type: "mobile" },
     ];
 
     const skills = [
-      ["react-native.png", "React Native"], ["expo.png", "Expo"], ["react-js.jpg", "React.js"], ["next-js.png", "Next.js"],
+      ["antigravity.png", "Google Antigravity"], ["react-native.png", "React Native"], ["expo.png", "Expo"], ["react-js.jpg", "React.js"], ["next-js.png", "Next.js"],
       ["javscript.png", "JavaScript"], ["typescript.jpg", "TypeScript"], ["xcode.png", "Xcode"], ["android-studio.jpeg", "Android Studio"],
       ["Google-Play-Console.png", "Google Play Console"], ["tailwind.jpg", "Tailwind CSS"], ["sentry.png", "Sentry"], ["GraphQL.png", "GraphQL"],
       ["firebase.jpeg", "Firebase"], ["supabase.png", "Supabase"], ["vite.jpg", "Vite"], ["vercel.png", "Vercel"],
       ["bitbucket.jpg", "Bitbucket"], ["jira.png", "Jira"], ["figma.png", "Figma"], ["linear.png", "Linear"],
+
     ];
 
     const contacts = [
-      { icon: "fas fa-envelope", title: "Email", text: "vd.onotrak@gmail.com", href: "mailto:vd.onotrak@gmail.com" },
-      { icon: "fas fa-mobile-alt", title: "Phone / WhatsApp", text: "+62 857-2924-9397", href: "https://wa.me/6285729249397" },
-      {
-        icon: "fas fa-map-marker-alt", title: "Location", text: "Yogyakarta, Indonesia",
-        // href: "https://maps.app.goo.gl/1UWMcC7kJFdBnnx47"
-      },
+      { icon: "fas fa-envelope", key: "c_email", text: "vd.onotrak@gmail.com", href: "mailto:vd.onotrak@gmail.com" },
+      { icon: "fas fa-mobile-alt", key: "c_phone", text: "+62 857-2924-9397", href: "https://wa.me/6285729249397" },
+      { icon: "fas fa-map-marker-alt", key: "c_loc", text: "Yogyakarta, Indonesia" },
       { icon: "fab fa-github", title: "GitHub", text: "github.com/onotrak", href: "https://github.com/onotrak" },
       { icon: "fab fa-gitlab", title: "GitLab", text: "gitlab.com/onotrak", href: "https://gitlab.com/onotrak" },
       { icon: "fab fa-linkedin", title: "LinkedIn", text: "linkedin.com/in/onotrak", href: "https://www.linkedin.com/in/onotrak/" },
@@ -301,51 +455,145 @@
       { icon: "fab fa-google-play", title: "Play Console", text: "Google Play Console", href: "https://play.google.com/store/apps/dev?id=7843769219552749469" },
     ];
 
-    /* ===================== RENDER ===================== */
+    /* ===================== HELPERS ===================== */
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-    $("work-timeline").innerHTML = workHistory.map((j, i) => `
-      <li class="job reveal" style="--d:${Math.min(i, 5) * 50}ms">
-        <div class="job-card">
-          <div class="job-logo"><img src="${j.img}" alt="" loading="lazy"></div>
-          <div>
-            <h3>${esc(j.company)}${j.current ? '<span class="current-badge">Current</span>' : ""}</h3>
-            <p>${esc(j.role)}</p>
-            <time>${esc(j.date)}</time>
-          </div>
-        </div>
-      </li>`).join("");
-
-    $("projects-list").innerHTML = projects.map((p, i) => {
-      const isWeb = p.desc === "Web";
-      return `
-      <article class="project reveal" style="--d:${(i % 4) * 70}ms">
-        <div class="project-thumb"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"></div>
-        <div class="project-body">
-          <span class="tag ${isWeb ? "web" : ""}">${esc(p.desc)}</span>
-          <h3>${p.link ? `<a class="stretched" href="${p.link}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
-          ${p.link ? `<span class="meta">${esc(p.linkShow)}</span><span class="visit">Visit site <i class="fas fa-arrow-up-right-from-square"></i></span>` : `<span class="meta">Mobile application</span>`}
-        </div>
-      </article>`;
-    }).join("");
-
-    $("skills-list").innerHTML = skills.map(([f, n], i) => `
-      <div class="skill reveal" style="--d:${(i % 8) * 40}ms" title="${esc(n)}">
-        <img src="assets/img/logos/${f}" alt="${esc(n)}" loading="lazy">
-      </div>`).join("");
-
-    $("contact-list").innerHTML = contacts.map((c) => `
-      <a class="contact-item reveal" href="${c.href}" target="_blank" rel="noopener">
-        <div class="ico"><i class="${c.icon}"></i></div>
-        <div><small>${esc(c.title)}</small><span>${esc(c.text)}</span></div>
-      </a>`).join("");
-
-    $("year").textContent = new Date().getFullYear();
-
-    /* ===================== BEHAVIOR ===================== */
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    let lang = localStorage.getItem("lang");
+    if (lang !== "en" && lang !== "id") lang = (navigator.language || "en").toLowerCase().startsWith("id") ? "id" : "en";
+    const tr = (k) => I18N[lang][k];
+
+    /* ===================== REVEAL ===================== */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    const observeReveals = (scope, instant) => {
+      scope.querySelectorAll(".reveal:not(.in)").forEach((el) => instant ? el.classList.add("in") : io.observe(el));
+    };
+
+    /* ===================== RENDER (dynamic lists) ===================== */
+    function renderTimeline(instant) {
+      const ul = $("work-timeline");
+      ul.innerHTML = workHistory.map((j, i) => `
+        <li class="job reveal" style="--d:${Math.min(i, 5) * 50}ms">
+          <div class="job-card">
+            <div class="job-logo"><img src="${j.img}" alt="" loading="lazy"></div>
+            <div>
+              <h3>${esc(j.company)}${j.current ? `<span class="current-badge">${esc(tr("current"))}</span>` : ""}</h3>
+              <p>${esc(j.role[lang])}</p>
+              <time>${esc(fmtDate(j.date, lang, tr("current")))}</time>
+              ${j.desc ? `<p class="job-desc">${esc(j.desc[lang])}</p>` : ""}
+            </div>
+          </div>
+        </li>`).join("");
+      observeReveals(ul, instant);
+    }
+
+    function renderProjects(instant) {
+      const box = $("projects-list");
+      box.innerHTML = projects.map((p, i) => {
+        const web = p.type === "web";
+        return `
+        <article class="project reveal" style="--d:${(i % 4) * 70}ms">
+          <div class="project-thumb"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"></div>
+          <div class="project-body">
+            <span class="tag ${web ? "web" : ""}">${esc(web ? tr("webTag") : tr("mobileTag"))}</span>
+            <h3>${p.link ? `<a class="stretched" href="${p.link}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
+            ${p.link
+            ? `<span class="meta">${esc(p.linkShow)}</span><span class="visit">${esc(tr("visit"))} <i class="fas fa-arrow-up-right-from-square"></i></span>`
+            : `<span class="meta">${esc(tr("mobileApp"))}</span>`}
+          </div>
+        </article>`;
+      }).join("");
+      observeReveals(box, instant);
+    }
+
+    function renderSkills() {
+      const box = $("skills-list");
+      box.innerHTML = skills.map(([f, n, cls], i) => `
+        <div class="skill ${cls || ""} reveal" style="--d:${(i % 8) * 40}ms" title="${esc(n)}">
+          <img src="assets/img/logos/${f}" alt="${esc(n)}" loading="lazy">
+        </div>`).join("");
+      observeReveals(box, false);
+    }
+
+    function renderContacts(instant) {
+      const box = $("contact-list");
+      box.innerHTML = contacts.map((c) => {
+        const inner = `
+          <div class="ico"><i class="${c.icon}"></i></div>
+          <div><small>${esc(c.key ? tr(c.key) : c.title)}</small><span>${esc(c.text)}</span></div>`;
+        return c.href
+          ? `<a class="contact-item reveal" href="${c.href}" target="_blank" rel="noopener">${inner}</a>`
+          : `<div class="contact-item reveal">${inner}</div>`;
+      }).join("");
+      observeReveals(box, instant);
+    }
+
+    /* ===================== LANGUAGE ===================== */
+    const typedEl = $("typed");
+    let typing = { r: 0, c: 0, del: false, timer: null };
+
+    function applyLang(instant) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const v = I18N[lang][el.dataset.i18n];
+        if (v !== undefined) el.innerHTML = v;
+      });
+      document.title = tr("doc_title");
+      document.querySelector('meta[name="description"]').content = tr("meta_desc");
+      $("langEN").className = lang === "en" ? "on" : "off";
+      $("langID").className = lang === "id" ? "on" : "off";
+      $("langBtn").setAttribute("aria-label", tr("aria_lang"));
+      $("themeBtn").setAttribute("aria-label", tr("aria_theme"));
+      $("menuBtn").setAttribute("aria-label", tr("aria_menu"));
+      $("toTop").setAttribute("aria-label", tr("aria_top"));
+      renderTimeline(instant); renderProjects(instant); renderContacts(instant);
+      restartTyping();
+    }
+
+    $("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "id" : "en";
+      localStorage.setItem("lang", lang);
+      applyLang(true);
+    });
+
+    /* ===================== TYPING ===================== */
+    function restartTyping() {
+      clearTimeout(typing.timer);
+      const roles = tr("roles");
+      typing = { r: 0, c: roles[0].length, del: true, timer: null };
+      typedEl.textContent = roles[0];
+      if (reduceMotion) return;
+      typing.timer = setTimeout(typeStep, 2200);
+    }
+    function typeStep() {
+      const roles = tr("roles"), s = typing;
+      typedEl.textContent = roles[s.r].slice(0, s.c);
+      if (s.del) {
+        s.c--;
+        if (s.c < 0) { s.del = false; s.r = (s.r + 1) % roles.length; s.c = 0; }
+      } else {
+        s.c++;
+        if (s.c > roles[s.r].length) { s.del = true; s.c = roles[s.r].length; s.timer = setTimeout(typeStep, 1800); return; }
+      }
+      s.timer = setTimeout(typeStep, s.del ? 35 : 70);
+    }
+
+    /* ===================== INIT ===================== */
+    // dynamic stats
+    $("statYears").dataset.count = Math.max(1, new Date().getFullYear() - 2018);
+    $("statProjects").dataset.count = projects.length;
+    $("statCompanies").dataset.count = new Set(workHistory.map((j) => j.company)).size;
+    $("statTools").dataset.count = skills.length;
+    $("year").textContent = new Date().getFullYear();
+
+    renderSkills();
+    applyLang(false);
+    observeReveals(document, false);
+
+    /* ===================== BEHAVIOR ===================== */
     // Theme toggle
     const root = document.documentElement;
     const themeIcon = $("themeIcon");
@@ -388,12 +636,6 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
 
-    // Reveal on scroll
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
     // Count-up stats
     const countIO = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -411,22 +653,6 @@
       });
     }, { threshold: 0.6 });
     document.querySelectorAll("[data-count]").forEach((el) => countIO.observe(el));
-
-    // Typing role rotator
-    (function () {
-      const el = $("typed");
-      const roles = ["Frontend Developer", "React Native Engineer", "Next.js Developer", "Head of IT"];
-      if (reduceMotion) return;
-      let r = 0, c = roles[0].length, del = true;
-      const step = () => {
-        const word = roles[r];
-        el.textContent = word.slice(0, c);
-        if (del) { c--; if (c < 0) { del = false; r = (r + 1) % roles.length; c = 0; } }
-        else { c++; if (c > roles[r].length) { del = true; c = roles[r].length; return setTimeout(step, 1800); } }
-        setTimeout(step, del ? 35 : 70);
-      };
-      setTimeout(step, 2200);
-    })();
   </script>
 </body>
 

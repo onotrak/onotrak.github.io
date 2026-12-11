@@ -1033,3 +1033,42 @@ footer a:hover {
 		transform: none;
 	}
 }
+
+/* ==========================================================
+   v2 additions: language switch, role line, scope, wide tile
+   ========================================================== */
+.lang-btn { width: auto; padding: 0 .85rem; gap: .45rem; font-size: .78rem; font-weight: 600; letter-spacing: .04em; font-family: inherit; }
+.lang-btn .sep { opacity: .35; font-weight: 400; }
+.lang-btn .on { color: var(--accent); }
+.lang-btn .off { color: var(--text-muted); }
+
+.role-line {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  color: var(--accent); margin-bottom: .9rem; min-height: 1.6em;
+}
+.role-line .prompt { color: var(--text-muted); margin-right: .5rem; }
+
+.scope { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.scope-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; margin-top: 2rem; }
+.scope-card {
+  padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+  transition: transform .3s, background .3s, border-color .3s;
+}
+.scope-card:hover { transform: translateY(-4px); background: var(--surface-hover); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.scope-card .ico {
+  width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 1rem;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+}
+.scope-card h3 { font-family: var(--font-display); font-size: 1.08rem; margin-bottom: .4rem; }
+.scope-card p { color: var(--text-muted); font-size: .92rem; }
+.scope-card.growing { border-style: dashed; }
+.scope-card.growing .ico { background: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--accent-2); }
+
+.skill.wide { grid-column: span 2; aspect-ratio: 2 / 1; padding: .4rem; }
+
+.job-desc { margin-top: .5rem; font-size: .88rem; color: var(--text-muted); line-height: 1.55; }
+.job-desc + time { margin-top: .5rem; }
+
+@media (max-width: 560px) {
+  .lang-btn { padding: 0 .65rem; }
+}
