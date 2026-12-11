@@ -85,9 +85,8 @@
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
       <div class="nav-actions">
-        <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch language">
-          <i class="fas fa-language" style="font-size:1.1rem"></i>
-          <span><b class="on" id="langEN">EN</b><span class="sep"> / </span><b class="off" id="langID">ID</b></span>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="EN / ID">
+          <i class="fas fa-language" style="font-size:1.15rem"></i>
         </button>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
           <i class="fas fa-moon" id="themeIcon"></i>
@@ -106,7 +105,7 @@
       <div class="grid-bg"></div>
       <div class="container hero-inner">
         <div>
-          <span class="badge reveal"><i></i> <span data-i18n="badge">Head of IT @ PT Mitra Solusi Lelang</span></span>
+          <span class="badge reveal"><i></i> <span data-i18n="badge">Head of IT · Full-Stack Developer</span></span>
           <h1 class="reveal" style="--d:80ms">
             Bringing <span class="grad-text">Code</span><br>to Life.
           </h1>
@@ -123,16 +122,18 @@
               <i class="fas fa-file-pdf"></i> <span data-i18n="cta_cv">Download CV</span></a>
           </div>
           <div class="socials reveal" style="--d:320ms">
-            <a class="icon-btn" href="https://github.com/onotrak" target="_blank" rel="noopener" aria-label="GitHub"><i
-                class="fab fa-github"></i></a>
+            <a class="icon-btn" href="https://wa.me/6285729249397" target="_blank" rel="noopener"><i
+                class="fab fa-whatsapp"></i></a>
             <a class="icon-btn" href="https://www.linkedin.com/in/onotrak/" target="_blank" rel="noopener"
               aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a class="icon-btn" href="https://gitlab.com/onotrak" target="_blank" rel="noopener" aria-label="GitLab"><i
-                class="fab fa-gitlab"></i></a>
-            <a class="icon-btn" href="https://www.instagram.com/onotrak/" target="_blank" rel="noopener"
-              aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             <a class="icon-btn" href="mailto:vd.onotrak@gmail.com" aria-label="Email"><i
                 class="fas fa-envelope"></i></a>
+            <a class="icon-btn" href="https://www.instagram.com/onotrak/" target="_blank" rel="noopener"
+              aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a class="icon-btn" href="https://github.com/onotrak" target="_blank" rel="noopener" aria-label="GitHub"><i
+                class="fab fa-github"></i></a>
+            <a class="icon-btn" href="https://gitlab.com/onotrak" target="_blank" rel="noopener" aria-label="GitLab"><i
+                class="fab fa-gitlab"></i></a>
           </div>
         </div>
 
@@ -158,9 +159,9 @@
             <h2 class="section-title" style="margin-bottom:1.4rem" data-i18n="about_title">From code to company-wide IT.
             </h2>
             <p data-i18n="about_p1">
-              I'm the <strong>Head of IT</strong> at PT Mitra Solusi Lelang, where I run the entire IT department on my
-              own: building new features, fixing bugs, providing support, and covering the company's day-to-day
-              technology needs.
+              As <strong>Head of IT</strong>, I run the entire IT department on my own: building new features, fixing
+              bugs,
+              providing support, and covering the company's day-to-day technology needs.
             </p>
             <p data-i18n="about_p2">
               My foundation is <strong>frontend and mobile</strong> — <strong>React Native</strong> for Android and iOS,
@@ -198,38 +199,27 @@
             <p class="section-sub" data-i18n="scope_sub">I'm the only person in the IT department, so I cover the full
               software lifecycle and everyday IT needs.</p>
           </div>
-          <div class="scope-grid">
-            <div class="scope-card reveal" style="--d:0ms">
-              <div class="ico"><i class="fas fa-puzzle-piece"></i></div>
-              <h3 data-i18n="s1_t">New feature development</h3>
-              <p data-i18n="s1_d">Planning, designing and shipping new features and modules across web and mobile
-                platforms.</p>
-            </div>
-            <div class="scope-card reveal" style="--d:70ms">
-              <div class="ico"><i class="fas fa-bug"></i></div>
-              <h3 data-i18n="s2_t">Bug fixing &amp; support</h3>
-              <p data-i18n="s2_d">Investigating issues, shipping fixes quickly, and supporting users and internal
-                teams.</p>
-            </div>
-            <div class="scope-card reveal" style="--d:140ms">
-              <div class="ico"><i class="fas fa-headset"></i></div>
-              <h3 data-i18n="s3_t">IT needs &amp; tooling</h3>
-              <p data-i18n="s3_d">Handling the company's day-to-day IT requests, tools, accounts and technical
-                needs.</p>
-            </div>
-            <div class="scope-card reveal" style="--d:210ms">
-              <div class="ico"><i class="fas fa-tasks"></i></div>
-              <h3 data-i18n="s4_t">Planning &amp; delivery</h3>
-              <p data-i18n="s4_d">Turning business requirements into clear tasks, setting priorities, and owning
-                delivery end-to-end.</p>
-            </div>
-            <div class="scope-card growing reveal" style="--d:280ms">
-              <div class="ico"><i class="fas fa-server"></i></div>
-              <h3 data-i18n="s5_t">Currently growing: servers &amp; hardware</h3>
-              <p data-i18n="s5_d">Expanding into server infrastructure and hardware management. My hands-on
-                experience here is still limited.</p>
+          <div class="scope-grid" id="scope-grid"></div>
+
+          <div class="competencies reveal">
+            <span class="comp-label" data-i18n="comp_label">Core competencies</span>
+            <div class="comp-pills">
+              <span class="pill">Full-Stack Development</span><span class="pill">End-to-End SDLC</span>
+              <span class="pill">System Architecture</span><span class="pill">Application Troubleshooting &amp;
+                Debugging</span>
+              <span class="pill">Database Management</span><span class="pill">System Administration</span>
+              <span class="pill">IT Operations</span>
             </div>
           </div>
+
+          <!-- <div class="growing-note reveal">
+            <div class="ico"><i class="fas fa-server"></i></div>
+            <div>
+              <h3 data-i18n="grow_t">Currently growing: servers &amp; hardware</h3>
+              <p data-i18n="grow_d">Hands-on server infrastructure and hardware management is the next area I'm
+                building experience in.</p>
+            </div>
+          </div> -->
         </div>
       </div>
     </section>
@@ -261,7 +251,7 @@
             <p class="section-sub" data-i18n="tools_sub">Frameworks, platforms and services I rely on every day.</p>
           </div>
         </div>
-        <div class="skills-grid" id="skills-list"></div>
+        <div class="skills-list" id="skills-list"></div>
       </div>
     </section>
 
@@ -316,24 +306,19 @@
       en: {
         skip: "Skip to content",
         nav_about: "About", nav_projects: "Projects", nav_tools: "Tools", nav_work: "Experience", nav_contact: "Contact",
-        badge: "Head of IT @ PT Mitra Solusi Lelang",
+        badge: "Head of IT · Full-Stack Developer",
         hero_text: "Hi, I'm <strong>Pandy Kartono</strong>. I lead IT end-to-end and build web and mobile products, from idea to production.",
         cta_work: "View my work", cta_cv: "Download CV",
         chip1: "Solo IT department",
         about_eyebrow: "About me",
         about_title: "From code to company-wide IT.",
-        about_p1: "I'm the <strong>Head of IT</strong> at PT Mitra Solusi Lelang, where I run the entire IT department on my own: building new features, fixing bugs, providing support, and covering the company's day-to-day technology needs.",
+        about_p1: "As <strong>Head of IT</strong>, I run the entire IT department on my own: building new features, fixing bugs, providing support, and covering the company's day-to-day technology needs.",
         about_p2: "My foundation is <strong>frontend and mobile</strong> — <strong>React Native</strong> for Android and iOS, and <strong>React.js</strong> and <strong>Next.js</strong> for the web. Today I work across the whole stack as a <strong>full-stack developer</strong>, including backend work in <strong>Go</strong> and <strong>Laravel</strong>.",
         about_p3: "My focus is software and systems. Hands-on hardware and server infrastructure is an area I'm still growing into.",
         stat_years: "Years of experience", stat_projects: "Highlighted projects", stat_companies: "Companies", stat_tools: "Tools & technologies",
         scope_eyebrow: "Responsibilities",
         scope_title: "What I handle as Head of IT",
         scope_sub: "I'm the only person in the IT department, so I cover the full software lifecycle and everyday IT needs.",
-        s1_t: "New feature development", s1_d: "Planning, designing and shipping new features and modules across web and mobile platforms.",
-        s2_t: "Bug fixing & support", s2_d: "Investigating issues, shipping fixes quickly, and supporting users and internal teams.",
-        s3_t: "IT needs & tooling", s3_d: "Handling the company's day-to-day IT requests, tools, accounts and technical needs.",
-        s4_t: "Planning & delivery", s4_d: "Turning business requirements into clear tasks, setting priorities, and owning delivery end-to-end.",
-        s5_t: "Currently growing: servers & hardware", s5_d: "Expanding into server infrastructure and hardware management. My hands-on experience here is still limited.",
         proj_eyebrow: "Selected work", proj_title: "Highlighted Projects",
         proj_sub: "A selection of mobile and web products I've helped build and ship.",
         proj_more: "See more projects",
@@ -346,34 +331,36 @@
         contact_mail: "Send an email",
         rights: "All rights reserved.",
         // dynamic
-        current: "Current", visit: "Visit site", mobileApp: "Mobile application", mobileTag: "Android & iOS", webTag: "Web",
+        current: "Present", visit: "Visit site", mobileApp: "Mobile application", mobileTag: "Android & iOS", webTag: "Web",
         c_email: "Email", c_phone: "Phone / WhatsApp", c_loc: "Location",
         aria_lang: "Switch language to Indonesian", aria_theme: "Toggle light/dark theme", aria_menu: "Open menu", aria_top: "Back to top",
         meta_desc: "Pandy Kartono — Head of IT & Lead Full-Stack Developer. Building web and mobile products with React, Next.js and React Native, plus backend with Go and Laravel.",
         doc_title: "Pandy Kartono — Head of IT & Full-Stack Developer | ONOTRAK",
-        roles: ["Head of IT", "Lead Full-Stack Developer", "React Native Engineer", "Frontend Developer"],
+        roles: ["Head of IT", "Lead Full-Stack Developer", "Mobile Engineer", "Frontend Developer"],
+        comp_label: "Core competencies",
+        grow_t: "Currently growing: servers & hardware",
+        grow_d: "Hands-on server infrastructure and hardware management is the next area I'm building experience in.",
+        cat_front: "Frontend & Mobile",
+        cat_back: "Backend, Data & ERP",
+        cat_ops: "Platform, Monitoring & Collaboration",
+        cat_ai: "AI-Assisted Development",
       },
       id: {
         skip: "Lewati ke konten",
         nav_about: "Tentang", nav_projects: "Proyek", nav_tools: "Tools", nav_work: "Pengalaman", nav_contact: "Kontak",
-        badge: "Head of IT di PT Mitra Solusi Lelang",
+        badge: "Head of IT · Full-Stack Developer",
         hero_text: "Halo, saya <strong>Pandy Kartono</strong>. Saya memimpin IT secara end-to-end dan membangun produk web serta mobile, dari ide hingga rilis.",
         cta_work: "Lihat karya saya", cta_cv: "Unduh CV",
         chip1: "Mengelola IT secara mandiri",
         about_eyebrow: "Tentang saya",
         about_title: "Dari kode hingga IT satu perusahaan.",
-        about_p1: "Saya <strong>Head of IT</strong> di PT Mitra Solusi Lelang, dan menjalankan seluruh departemen IT seorang diri: membangun fitur baru, memperbaiki bug, memberikan support, serta memenuhi kebutuhan teknologi harian perusahaan.",
+        about_p1: "Sebagai <strong>Head of IT</strong>, saya menjalankan seluruh departemen IT seorang diri: membangun fitur baru, memperbaiki bug, memberikan support, serta memenuhi kebutuhan teknologi harian perusahaan.",
         about_p2: "Fondasi saya adalah <strong>frontend dan mobile</strong> — <strong>React Native</strong> untuk Android dan iOS, serta <strong>React.js</strong> dan <strong>Next.js</strong> untuk web. Kini saya bekerja di seluruh lapisan sistem sebagai <strong>full-stack developer</strong>, termasuk backend dengan <strong>Go</strong> dan <strong>Laravel</strong>.",
         about_p3: "Fokus saya ada di software dan sistem. Pengelolaan hardware dan infrastruktur server secara langsung masih menjadi area yang sedang saya pelajari.",
         stat_years: "Tahun pengalaman", stat_projects: "Proyek unggulan", stat_companies: "Perusahaan", stat_tools: "Tools & teknologi",
         scope_eyebrow: "Tanggung jawab",
         scope_title: "Yang saya tangani sebagai Head of IT",
         scope_sub: "Saya satu-satunya orang di departemen IT, sehingga saya menangani seluruh siklus pengembangan software dan kebutuhan IT sehari-hari.",
-        s1_t: "Pengembangan fitur baru", s1_d: "Merencanakan, merancang, dan merilis fitur serta modul baru di platform web dan mobile.",
-        s2_t: "Perbaikan bug & support", s2_d: "Menelusuri masalah, merilis perbaikan dengan cepat, serta membantu pengguna dan tim internal.",
-        s3_t: "Kebutuhan IT & tooling", s3_d: "Menangani permintaan IT harian perusahaan, mulai dari tools, akun, hingga kebutuhan teknis lainnya.",
-        s4_t: "Perencanaan & delivery", s4_d: "Menerjemahkan kebutuhan bisnis menjadi task yang jelas, menentukan prioritas, dan bertanggung jawab atas delivery dari awal hingga akhir.",
-        s5_t: "Sedang dikembangkan: server & hardware", s5_d: "Memperluas kemampuan ke infrastruktur server dan manajemen hardware. Pengalaman langsung saya di bidang ini masih terbatas.",
         proj_eyebrow: "Karya pilihan", proj_title: "Proyek Unggulan",
         proj_sub: "Beberapa produk mobile dan web yang ikut saya bangun dan rilis.",
         proj_more: "Lihat proyek lainnya",
@@ -386,12 +373,19 @@
         contact_mail: "Kirim email",
         rights: "Hak cipta dilindungi.",
         // dynamic
-        current: "Saat ini", visit: "Kunjungi situs", mobileApp: "Aplikasi mobile", mobileTag: "Android & iOS", webTag: "Web",
+        current: "Sekarang", visit: "Kunjungi situs", mobileApp: "Aplikasi mobile", mobileTag: "Android & iOS", webTag: "Web",
         c_email: "Email", c_phone: "Telepon / WhatsApp", c_loc: "Lokasi",
         aria_lang: "Ganti bahasa ke Inggris", aria_theme: "Ganti tema terang/gelap", aria_menu: "Buka menu", aria_top: "Kembali ke atas",
         meta_desc: "Pandy Kartono — Head of IT & Lead Full-Stack Developer. Membangun produk web dan mobile dengan React, Next.js, dan React Native, serta backend dengan Go dan Laravel.",
         doc_title: "Pandy Kartono — Head of IT & Full-Stack Developer | ONOTRAK",
         roles: ["Head of IT", "Lead Full-Stack Developer", "React Native Engineer", "Frontend Developer"],
+        comp_label: "Kompetensi inti",
+        grow_t: "Sedang dikembangkan: server & hardware",
+        grow_d: "Pengelolaan infrastruktur server dan hardware secara langsung adalah area berikutnya yang sedang saya bangun pengalamannya.",
+        cat_front: "Frontend & Mobile",
+        cat_back: "Backend, Data & ERP",
+        cat_ops: "Platform, Monitoring & Kolaborasi",
+        cat_ai: "Pengembangan Berbantuan AI",
       },
     };
 
@@ -435,12 +429,59 @@
     ];
 
     const skills = [
-      ["antigravity.png", "Google Antigravity"], ["react-native.png", "React Native"], ["expo.png", "Expo"], ["react-js.jpg", "React.js"], ["next-js.png", "Next.js"],
-      ["javscript.png", "JavaScript"], ["typescript.jpg", "TypeScript"], ["xcode.png", "Xcode"], ["android-studio.jpeg", "Android Studio"],
-      ["Google-Play-Console.png", "Google Play Console"], ["tailwind.jpg", "Tailwind CSS"], ["sentry.png", "Sentry"], ["GraphQL.png", "GraphQL"],
-      ["firebase.jpeg", "Firebase"], ["supabase.png", "Supabase"], ["vite.jpg", "Vite"], ["vercel.png", "Vercel"],
-      ["bitbucket.jpg", "Bitbucket"], ["jira.png", "Jira"], ["figma.png", "Figma"], ["linear.png", "Linear"],
+      {
+        cat: "cat_front", items: [
+          ["react-native.png", "React Native"], ["expo.png", "Expo"], ["react-js.jpg", "React.js"], ["next-js.png", "Next.js"],
+          ["javscript.png", "JavaScript"], ["typescript.jpg", "TypeScript"], ["tailwind.jpg", "Tailwind CSS"], ["vite.jpg", "Vite"],
+          ["xcode.png", "Xcode"], ["android-studio.jpeg", "Android Studio"], ["Google-Play-Console.png", "Google Play Console"],
+        ]
+      },
+      {
+        cat: "cat_back", items: [
+          ["Go.png", "Go"], ["Odoo.png", "Odoo"], ["PostgreSQL.png", "PostgreSQL"],
+          ["GraphQL.png", "GraphQL"], ["firebase.jpeg", "Firebase"], ["supabase.png", "Supabase"],
+        ]
+      },
+      {
+        cat: "cat_ops", items: [
+          ["vercel.png", "Vercel"], ["sentry.png", "Sentry"], ["bitbucket.jpg", "Bitbucket"],
+          ["jira.png", "Jira"], ["linear.png", "Linear"], ["figma.png", "Figma"],
+        ]
+      },
+      {
+        cat: "cat_ai", items: [
+          ["antigravity.png", "Google Antigravity"], ["Claude.png", "Claude Code"],
+        ]
+      },
+    ];
+    const skillCount = skills.reduce((n, g) => n + g.items.length, 0);
 
+    const SCOPE = [
+      {
+        icon: "fas fa-code", title: L("Application Development & Maintenance", "Pengembangan & Pemeliharaan Aplikasi"),
+        items: [
+          [L("Full-Stack Development"), L("End-to-end development across frontend and backend.", "Mengerjakan sistem secara menyeluruh, dari tampilan (frontend) hingga logika (backend).")],
+          [L("Software Development Life Cycle"), L("Design, build, test, release and maintain applications from start to finish.", "Merancang, membangun, menguji, merilis, hingga merawat aplikasi dari awal sampai akhir.")],
+          [L("Debugging & Bug Fixing"), L("Tracing the root cause in code and fixing it quickly.", "Melacak sumber masalah pada kode dan memperbaikinya dengan cepat.")],
+          [L("Feature Development", "Pengembangan Fitur"), L("Turning business requirements into new system features.", "Menerjemahkan kebutuhan bisnis menjadi fitur baru di dalam sistem.")],
+        ],
+      },
+      {
+        icon: "fas fa-headset", title: L("Operations & Troubleshooting", "Operasional & Penanganan Masalah"),
+        items: [
+          [L("Application Support & Troubleshooting"), L("Handling user issues around software, data flow and system errors.", "Menangani kendala pengguna terkait perangkat lunak, alur data, dan error pada sistem.")],
+          [L("System Administration"), L("Managing system configuration, application servers and user access rights to keep things stable.", "Mengelola konfigurasi sistem, server aplikasi, dan hak akses pengguna agar sistem tetap stabil.")],
+          [L("Database Management", "Manajemen Database"), L("Data structure design, querying, optimization, backup and recovery.", "Merancang struktur data, kueri, optimasi, serta backup/recovery data.")],
+        ],
+      },
+      {
+        icon: "fas fa-sitemap", title: L("Management & Architecture", "Manajemen & Arsitektur"),
+        items: [
+          [L("System Architecture Design", "Desain Arsitektur Sistem"), L("Designing system frameworks that serve department needs efficiently.", "Merancang kerangka sistem agar mampu memenuhi kebutuhan departemen secara efisien.")],
+          [L("IT Operations Management", "Manajemen Operasional IT"), L("Prioritizing feature work and handling incidents independently.", "Mengatur prioritas pengerjaan fitur dan penanganan insiden secara mandiri.")],
+          [L("Technical Problem Solving", "Pemecahan Masalah Teknis"), L("Analyzing and solving complex technical problems without depending on other teams.", "Menganalisis dan menyelesaikan masalah teknis kompleks tanpa bergantung pada tim lain.")],
+        ],
+      },
     ];
 
     const contacts = [
@@ -511,11 +552,31 @@
 
     function renderSkills() {
       const box = $("skills-list");
-      box.innerHTML = skills.map(([f, n, cls], i) => `
-        <div class="skill ${cls || ""} reveal" style="--d:${(i % 8) * 40}ms" title="${esc(n)}">
-          <img src="assets/img/logos/${f}" alt="${esc(n)}" loading="lazy">
+      let i = 0;
+      box.innerHTML = skills.map((g) => `
+        <div class="skill-group reveal">
+          <h3 class="skill-cat" data-i18n="${g.cat}">${esc(tr(g.cat))}</h3>
+          <div class="skills-grid">
+            ${g.items.map(([f, n, cls]) => `
+              <div class="skill ${cls || ""}" style="--d:${(i++ % 8) * 40}ms" title="${esc(n)}">
+                <img src="assets/img/logos/${f}" alt="${esc(n)}" loading="lazy">
+              </div>`).join("")}
+          </div>
         </div>`).join("");
       observeReveals(box, false);
+    }
+
+    function renderScope(instant) {
+      const box = $("scope-grid");
+      box.innerHTML = SCOPE.map((g, gi) => `
+        <article class="scope-card reveal" style="--d:${gi * 80}ms">
+          <div class="ico"><i class="${g.icon}"></i></div>
+          <h3>${esc(g.title[lang])}</h3>
+          <ul>
+            ${g.items.map(([t, d]) => `<li><strong>${esc(t[lang])}</strong><span>${esc(d[lang])}</span></li>`).join("")}
+          </ul>
+        </article>`).join("");
+      observeReveals(box, instant);
     }
 
     function renderContacts(instant) {
@@ -543,13 +604,11 @@
       });
       document.title = tr("doc_title");
       document.querySelector('meta[name="description"]').content = tr("meta_desc");
-      $("langEN").className = lang === "en" ? "on" : "off";
-      $("langID").className = lang === "id" ? "on" : "off";
       $("langBtn").setAttribute("aria-label", tr("aria_lang"));
       $("themeBtn").setAttribute("aria-label", tr("aria_theme"));
       $("menuBtn").setAttribute("aria-label", tr("aria_menu"));
       $("toTop").setAttribute("aria-label", tr("aria_top"));
-      renderTimeline(instant); renderProjects(instant); renderContacts(instant);
+      renderTimeline(instant); renderProjects(instant); renderContacts(instant); renderScope(instant);
       restartTyping();
     }
 
@@ -586,7 +645,7 @@
     $("statYears").dataset.count = Math.max(1, new Date().getFullYear() - 2018);
     $("statProjects").dataset.count = projects.length;
     $("statCompanies").dataset.count = new Set(workHistory.map((j) => j.company)).size;
-    $("statTools").dataset.count = skills.length;
+    $("statTools").dataset.count = skillCount;
     $("year").textContent = new Date().getFullYear();
 
     renderSkills();

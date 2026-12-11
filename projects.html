@@ -1,387 +1,512 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090f">
+  <title>All Projects — Pandy Kartono | ONOTRAK</title>
+  <meta name="description" content="Selected mobile and web projects by Pandy Kartono: React Native, React.js, Next.js and more.">
 
-   <!-- Favicon -->
-   <link rel="icon" type="image/png" href="assets/img/onotrak/onotrak_logo_short_crop_nobg.png">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/img/onotrak/onotrak_logo_short_crop_nobg.png">
 
-   <!-- Google tag (gtag.js) - GA4 Direct -->
-   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RYCKKJ9M4"></script>
-   <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', 'G-8RYCKKJ9M4');
-   </script>
-   <!-- End Google Tag -->
+  <!-- Google tag (gtag.js) - GA4 Direct -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RYCKKJ9M4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-8RYCKKJ9M4');
+  </script>
+  <!-- End Google Tag -->
 
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Portfolio</title>
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-   <style>
-      body {
-         background-color: #f8f9fa;
-         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      }
+  <!-- Apply saved theme before paint -->
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 
-      header {
-         background: #212529;
-         color: white;
-         padding: 15px 20px;
-         display: flex;
-         align-items: center;
-         /* justify-content: space-between; */
-         position: sticky;
-         top: 0;
-         z-index: 1000;
-      }
-
-      header h1 {
-         font-size: 1.5rem;
-         margin: 0;
-      }
-
-      .btn-back {
-         background: white;
-         color: #212529;
-         border: none;
-         font-weight: 500;
-         padding: 6px 12px;
-         margin-right: 12px;
-         transition: 0.3s;
-         text-decoration: none;
-         font-size: 0.8rem;
-      }
-
-      .btn-back:hover {
-         background: #2979ff;
-         color: white;
-      }
-
-      .project-card {
-         transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .project-card:hover {
-         transform: translateY(-5px);
-         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      }
-
-      .card-title {
-         font-size: 1.1rem;
-         font-weight: 600;
-      }
-
-      .card-text {
-         font-size: 0.95rem;
-      }
-   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <link href="css/portfolio.css" rel="stylesheet">
+  <link href="css/projects-page.css" rel="stylesheet">
 </head>
 
 <body>
+  <a class="skip-link" href="#list" data-i18n="skip">Skip to projects</a>
+  <div class="progress" id="progress"></div>
 
-   <!-- Google Tag Manager (noscript) -->
-   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=G-8RYCKKJ9M4" height="0" width="0"
-         style="display:none;visibility:hidden"></iframe></noscript>
-   <!-- End Google Tag Manager (noscript) -->
-
-   <!-- Header -->
-   <header>
-      <a href="index.html#projects" class="btn btn-back">
-         <i class="fas fa-chevron-left"></i>
+  <nav class="nav scrolled" id="nav" aria-label="Main">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Pandy Kartono — home">
+        <img src="assets/img/onotrak/onotrak_logo_short_crop_nobg.png" alt="">
+        <span>Pandy<b>.</b>Kartono</span>
       </a>
-      <h1>Portfolio</h1>
-   </header>
-
-   <!-- Project List -->
-   <div class="container py-5">
-      <div class="row g-4" id="project-list">
-         <!-- Cards will be injected here by JS -->
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html#projects"><i class="fas fa-arrow-left"></i> <span
+            data-i18n="back">Back to home</span></a>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="EN / ID">
+          <i class="fas fa-language" style="font-size:1.15rem"></i>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
       </div>
-   </div>
+    </div>
+  </nav>
 
-   <script>
-      const projects = [
-         {
-            "img": "assets/img/projects/batamnews.png",
-            "date": "Nov 2018 - Des 2018",
-            "role": "Mobile Developer",
-            "employer": "PT. Marlin Wisata Putra Nusa",
-            "title": "Batam News",
-            "desc": "Online Newspaper",
-            "stack": "React Native",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/marlin2.png",
-            "date": "Des 2018 - Des 2019",
-            "role": "Mobile Developer",
-            "employer": "PT. Marlin Wisata Putra Nusa",
-            "title": "Marlin Booking",
-            "desc": "Booking Ticket Online",
-            "stack": "Firebase, OTP, Facebook Auth, Google Auth, React Native",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/sindo.png",
-            "date": "Mei 2019 - Jul 2019",
-            "role": "Mobile Developer",
-            "employer": "PT. Marlin Wisata Putra Nusa",
-            "title": "Sindo Ferry",
-            "desc": "Online Ticket Booking Ferry",
-            "stack": "React Native",
-            "link": ""
-         },
-         {
-            "img": "",
-            "date": "Jul 2019 - Agu 2019",
-            "role": "Mobile Developer",
-            "employer": "PT. Marlin Wisata Putra Nusa",
-            "title": "Anchorage App",
-            "desc": "E-Ticketing Scan barcode for online ticket",
-            "stack": "React Native",
-            "link": ""
-         },
-         {
-            "img": "",
-            "date": "Agu 2019 - Nov 2019",
-            "role": "Mobile Developer",
-            "employer": "PT. Marlin Wisata Putra Nusa",
-            "title": "Anchorage Plus",
-            "desc": "E-ticketing Scan barcode on harbor",
-            "stack": "React Native",
-            "link": ""
-         },
-         {
-            "img": "",
-            "date": "Nov 2019 - Feb 2020",
-            "role": "Mobile Developer",
-            "employer": "PT. Marlin Wisata Putra Nusa",
-            "title": "Wandersea",
-            "desc": "Booking Ticket Online Revamp From Marlin Booking App",
-            "stack": "React Native",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/cititrans.png",
-            "date": "Okt 2019 - Mei 2020",
-            "role": "Mobile Developer",
-            "employer": "PT Gamatechno Indonesia",
-            "title": "Cititrans",
-            "desc": "Aplikasi untuk booking tiket travel",
-            "stack": "Firebase, React Native",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/eidara.jpeg",
-            "date": "Mei 2020 - Des 2020",
-            "role": "Front-End Developer",
-            "employer": "PT. Eidara Matadata Presisi",
-            "title": "Eidara App",
-            "desc": "Membuat Aplikasi berbasis mobile yang digunakan untuk pemetaan lokasi",
-            "stack": "React Native, React Js, Next Js",
-            "link": ""
-         },
-         {
-            "img": "",
-            "date": "Mei 2020 - Jul 2020",
-            "role": "Front-End Developer",
-            "employer": "PT. Erloom Digital Ventura",
-            "title": "Helofit",
-            "desc": "Aplikasi untuk konsultasi kesehatan dengan dokter",
-            "stack": "MobX, Firebase, Axios, TypeScript, React Native, React Js",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/toyota-trust.png",
-            "date": "Jul 2020 - Mei 2023",
-            "role": "Mobile Developer",
-            "employer": "PT. Erloom Digital Ventura",
-            "title": "Digital Appraisal",
-            "desc": "Aplikasi untuk membantu appraiser di toyota trust untuk meng inspeksi mobil yang ada di lapangan",
-            "stack": "Sentry, React Native",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/fdc.png",
-            "date": "Des 2020 - Mei 2021",
-            "role": "Mobile Developer",
-            "employer": "PT. Teknologi Media Medika",
-            "title": "FDC Dental Clinic & DUI (Dental Universe Indonesia)",
-            "desc": "Aplikasi untuk reservasi klinik gigi",
-            "stack": "Firebase, React Native",
-            "link": "https://play.google.com/store/apps/details?id=id.co.fdcdentalclinic"
-         },
-         {
-            "img": "assets/img/projects/toyota-trust.png",
-            "date": "Sep 2020 - Mei 2023",
-            "role": "Mobile Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "Digital Approval",
-            "desc": "Aplikasi yang digunakan oleh kepala cabang direksi dan beberapa atasan di Toyota Trust membantu perhitungan dan kalkulasi",
-            "stack": "Sentry, React Native",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/toyota-trust.png",
-            "date": "Des 2020 - Mei 2023",
-            "role": "Mobile Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "Auto Trust",
-            "desc": "Aplikasi yang digunakan salesman di Toyota Trust untuk membantu daily activity",
-            "stack": "Sentry, React Native",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/meeple.png",
-            "date": "Jun 2021 - Agu 2021",
-            "role": "Mobile Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "Meeple",
-            "desc": "Aplikasi yang digunakan untuk meminjam dan menggunakan ruangan di gedung Asaba yang dilengkapi dengan Face recognition dan lokasi ruangan berbasis koordinat",
-            "stack": "Google Vision, Firebase, Google Auth, Facebook Auth, Linkedin Auth, Sentry, React Native",
-            "link": "https://play.google.com/store/apps/details?id=com.asabavms"
-         },
-         {
-            "img": "assets/img/projects/vcgamers.jpeg",
-            "date": "Mar 2022 - Jun 2022",
-            "role": "Mobile Developer",
-            "employer": "PT. Skyshi Digital Indonesia",
-            "title": "VCGamers",
-            "desc": "Aplikasi untuk membeli item & equipment game",
-            "stack": "Typescript, React Native",
-            "link": "https://play.google.com/store/apps/details?id=com.vcgamers.apps"
-         },
-         {
-            "img": "assets/img/projects/rsk.png",
-            "date": "Mar 2022 - Des 2022",
-            "role": "Mobile Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "Rumah Siap Kerja",
-            "desc": "Aplikasi untuk membeli kursus online",
-            "stack": "Firebase, Sentry, React Native",
-            "link": "https://play.google.com/store/apps/details?id=com.rumahsiapkerja"
-         },
-         {
-            "img": "assets/img/projects/toyota-trust.png",
-            "date": "Des 2022 - Mei 2023",
-            "role": "Front-End Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "Website Toyota Trust",
-            "desc": "Website yang digunakan untuk jual beli mobil di Toyota Trust",
-            "stack": "Sentry, React Js, Next Js",
-            "link": "https://toyotatrust.astra.co.id/"
-         },
-         {
-            "img": "assets/img/projects/caris.png",
-            "date": "Jan 2023 - Feb 2023",
-            "role": "Mobile Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "Caris",
-            "desc": "Aplikasi Pendapatan Komposer dan Penulis",
-            "stack": "React Native",
-            "link": "https://play.google.com/store/apps/details?id=com.caris"
-         },
-         {
-            "img": "assets/img/projects/codemasters.png",
-            "date": "Mei 2023 - Nov 2023",
-            "role": "Mobile Developer",
-            "employer": "PT. Codemasters Nusantara Innovation",
-            "title": "Bootcamp React Native",
-            "desc": "Membuat materi dan mengajarkan ke peserta bootcamp terkait React Native dan React Js",
-            "stack": "React Native, Javascript, GIT",
-            "link": ""
-         },
-         {
-            "img": "assets/img/projects/jenius.png",
-            "date": "Jul 2023 - Jan 2024",
-            "role": "Mobile Developer",
-            "employer": "PT Bank SMBC Indonesia Tbk",
-            "title": "Jenius Daya",
-            "desc": "Aplikasi Jenius Daya untuk nasabah pensiun SMBC Indonesia, dengan fitur cek saldo dan manfaat pensiun, tampilan ramah lansia (teks besar & sederhana).",
-            "stack": "React Native, Typescript, Modular, Redux, Apollo Client - GraphQL",
-            "link": "https://play.google.com/store/apps/details?id=com.btpn.rlb"
-         },
-         {
-            "img": "assets/img/projects/csi.webp",
-            "date": "Apr 2024 - Sep 2025",
-            "role": "Front-End Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "CSI (PT Catur Sukses Internasional)",
-            "desc": "Aplikasi perusahaan distributor membuat Aplikasi Marketplace, Aplikasi Distributor & Admin Panel",
-            "stack": "React Native, React Js",
-            "link": "https://play.google.com/store/apps/details?id=com.csi.csiapp"
-         },
-         {
-            "img": "assets/img/projects/msl.png",
-            "date": "Apr 2024 - Agu 2024",
-            "role": "Front-End Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "MSL (PT Mitra Solusi Lelang)",
-            "desc": "Website untuk lelang, develop Website Admin Panel & Website Konduktor",
-            "stack": "React Js, Tailwind CSS",
-            "link": "https://mslelang.co.id/"
-         },
-         {
-            "img": "assets/img/projects/tomazz.png",
-            "date": "Apr 2024 - Sep 2025",
-            "role": "Front-End Developer",
-            "employer": "PT. Code Inovasi Teknologi",
-            "title": "TOMAZZ (PT TOMAZZ Indonesia)",
-            "desc": "Website Jual Beli Perusahaan",
-            "stack": "React Js, Tailwind CSS, Vite",
-            "link": "https://tomazz.co.id/"
-         },
-         {
-            "img": "assets/img/projects/CareMate+.png",
-            "date": "Jul 2025 - Okt 2025",
-            "role": "Full-Stack Engineer",
-            "employer": "UNJAYA",
-            "title": "CareMate⁺",
-            "desc": "Aplikasi Pendamping Intervensi Berbasis Pasangan untuk HIV Serodiskordan Untuk kebutuhan Riset Di UNJAYA",
-            "stack": "React Native, React Js, Tailwind CSS, Vite, Supabase, Vercel, Firebase, SMTP Gmail",
-            "link": "https://play.google.com/store/apps/details?id=com.caremateplus"
-         },
-         // {
-         //    "img": "assets/img/projects/bapenda.png",
-         //    "date": "Jul 2025 - Okt 2025",
-         //    "role": "Front-End Developer",
-         //    "employer": "Bapenda Jakarta",
-         //    "title": "Bapenda Jakarta",
-         //    "desc": "Website Perpajakan di Jakarta",
-         //    "stack": "React Js, Tailwind CSS",
-         //    "link": "https://pajakonline.jakarta.go.id/"
-         // },
-      ];
+  <header class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="container">
+      <span class="eyebrow" data-i18n="eyebrow">Portfolio</span>
+      <h1 data-i18n="title">All <span class="grad-text">Projects</span></h1>
+      <p class="section-sub" data-i18n="sub">Mobile apps and web platforms I've built over the years, from
+        booking and fintech to marketplaces and internal systems.</p>
 
-      // Render cards
-      const projectList = document.getElementById("project-list");
-      projectList.innerHTML = projects.map(p => `
-         <div class="col-md-4 col-sm-6">
-            <div class="card project-card h-100 shadow-sm">
-               <img 
-                  src="${p.img || 'assets/img/projects/default-project.png'}" alt="${p.title}" 
-                  class="card-img-top" 
-                  style="height:160px;object-fit:contain;padding:10px;background:#fff"
-               >
-               <div class="card-body d-flex flex-column">
-                  <h5 class="card-title">${p.title}</h5>
-                  <p class="card-text mb-1 mt-2"><i class="far fa-calendar-alt"></i> ${p.date}</p>
-                  <p class="text-primary small mb-1"><i class="fas fa-code"></i> ${p.role}</p>
-                  <p class="card-text mb-1"><i class="fas fa-tools"></i> ${p.stack}</p>
-                  <p class="card-text"><i class="fas fa-building"></i> ${p.employer || ''}</p>
-                  <p class="text-muted small flex-grow-1">${p.desc}</p>
-                  ${p.link ? `<a href="${p.link}" target="_blank" class="btn btn-outline-primary btn-sm mt-2">🔗 View Project</a>` : ""}
-               </div>
-            </div>
-         </div>
-      `).join("");
-   </script>
+      <div class="toolbar">
+        <label class="search">
+          <i class="fas fa-search"></i>
+          <input id="search" type="search" placeholder="Search project, company or tech…" autocomplete="off"
+            data-i18n-ph="search">
+        </label>
+        <div class="chips" id="chips" role="tablist"></div>
+      </div>
+      <p class="result-count" id="count" aria-live="polite"></p>
+    </div>
+  </header>
 
-   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <main id="list" class="container">
+    <div class="p-grid" id="project-list"></div>
+    <div class="empty" id="empty" hidden>
+      <i class="fas fa-folder-open"></i>
+      <p data-i18n="empty">No projects match your search.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>&copy; <span id="year">2025</span> onotrak. <span data-i18n="rights">All rights reserved.</span></span>
+      <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="home">Home</span></a>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top"><i
+      class="fas fa-arrow-up"></i></button>
+
+  <script>
+    const projects = [
+      {
+         "img": "assets/img/projects/batamnews.png",
+         "date": "Nov 2018 - Des 2018",
+         "role": "Mobile Developer",
+         "employer": "PT. Marlin Wisata Putra Nusa",
+         "title": "Batam News",
+         "desc": "Online Newspaper",
+         "stack": "React Native",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/marlin2.png",
+         "date": "Des 2018 - Des 2019",
+         "role": "Mobile Developer",
+         "employer": "PT. Marlin Wisata Putra Nusa",
+         "title": "Marlin Booking",
+         "desc": "Booking Ticket Online",
+         "stack": "Firebase, OTP, Facebook Auth, Google Auth, React Native",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/sindo.png",
+         "date": "Mei 2019 - Jul 2019",
+         "role": "Mobile Developer",
+         "employer": "PT. Marlin Wisata Putra Nusa",
+         "title": "Sindo Ferry",
+         "desc": "Online Ticket Booking Ferry",
+         "stack": "React Native",
+         "link": ""
+      },
+      {
+         "img": "",
+         "date": "Jul 2019 - Agu 2019",
+         "role": "Mobile Developer",
+         "employer": "PT. Marlin Wisata Putra Nusa",
+         "title": "Anchorage App",
+         "desc": "E-Ticketing Scan barcode for online ticket",
+         "stack": "React Native",
+         "link": ""
+      },
+      {
+         "img": "",
+         "date": "Agu 2019 - Nov 2019",
+         "role": "Mobile Developer",
+         "employer": "PT. Marlin Wisata Putra Nusa",
+         "title": "Anchorage Plus",
+         "desc": "E-ticketing Scan barcode on harbor",
+         "stack": "React Native",
+         "link": ""
+      },
+      {
+         "img": "",
+         "date": "Nov 2019 - Feb 2020",
+         "role": "Mobile Developer",
+         "employer": "PT. Marlin Wisata Putra Nusa",
+         "title": "Wandersea",
+         "desc": "Booking Ticket Online Revamp From Marlin Booking App",
+         "stack": "React Native",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/cititrans.png",
+         "date": "Okt 2019 - Mei 2020",
+         "role": "Mobile Developer",
+         "employer": "PT Gamatechno Indonesia",
+         "title": "Cititrans",
+         "desc": "Aplikasi untuk booking tiket travel",
+         "stack": "Firebase, React Native",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/eidara.jpeg",
+         "date": "Mei 2020 - Des 2020",
+         "role": "Front-End Developer",
+         "employer": "PT. Eidara Matadata Presisi",
+         "title": "Eidara App",
+         "desc": "Membuat Aplikasi berbasis mobile yang digunakan untuk pemetaan lokasi",
+         "stack": "React Native, React Js, Next Js",
+         "link": ""
+      },
+      {
+         "img": "",
+         "date": "Mei 2020 - Jul 2020",
+         "role": "Front-End Developer",
+         "employer": "PT. Erloom Digital Ventura",
+         "title": "Helofit",
+         "desc": "Aplikasi untuk konsultasi kesehatan dengan dokter",
+         "stack": "MobX, Firebase, Axios, TypeScript, React Native, React Js",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/toyota-trust.png",
+         "date": "Jul 2020 - Mei 2023",
+         "role": "Mobile Developer",
+         "employer": "PT. Erloom Digital Ventura",
+         "title": "Digital Appraisal",
+         "desc": "Aplikasi untuk membantu appraiser di toyota trust untuk meng inspeksi mobil yang ada di lapangan",
+         "stack": "Sentry, React Native",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/fdc.png",
+         "date": "Des 2020 - Mei 2021",
+         "role": "Mobile Developer",
+         "employer": "PT. Teknologi Media Medika",
+         "title": "FDC Dental Clinic & DUI (Dental Universe Indonesia)",
+         "desc": "Aplikasi untuk reservasi klinik gigi",
+         "stack": "Firebase, React Native",
+         "link": "https://play.google.com/store/apps/details?id=id.co.fdcdentalclinic"
+      },
+      {
+         "img": "assets/img/projects/toyota-trust.png",
+         "date": "Sep 2020 - Mei 2023",
+         "role": "Mobile Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "Digital Approval",
+         "desc": "Aplikasi yang digunakan oleh kepala cabang direksi dan beberapa atasan di Toyota Trust membantu perhitungan dan kalkulasi",
+         "stack": "Sentry, React Native",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/toyota-trust.png",
+         "date": "Des 2020 - Mei 2023",
+         "role": "Mobile Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "Auto Trust",
+         "desc": "Aplikasi yang digunakan salesman di Toyota Trust untuk membantu daily activity",
+         "stack": "Sentry, React Native",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/meeple.png",
+         "date": "Jun 2021 - Agu 2021",
+         "role": "Mobile Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "Meeple",
+         "desc": "Aplikasi yang digunakan untuk meminjam dan menggunakan ruangan di gedung Asaba yang dilengkapi dengan Face recognition dan lokasi ruangan berbasis koordinat",
+         "stack": "Google Vision, Firebase, Google Auth, Facebook Auth, Linkedin Auth, Sentry, React Native",
+         "link": "https://play.google.com/store/apps/details?id=com.asabavms"
+      },
+      {
+         "img": "assets/img/projects/vcgamers.jpeg",
+         "date": "Mar 2022 - Jun 2022",
+         "role": "Mobile Developer",
+         "employer": "PT. Skyshi Digital Indonesia",
+         "title": "VCGamers",
+         "desc": "Aplikasi untuk membeli item & equipment game",
+         "stack": "Typescript, React Native",
+         "link": "https://play.google.com/store/apps/details?id=com.vcgamers.apps"
+      },
+      {
+         "img": "assets/img/projects/rsk.png",
+         "date": "Mar 2022 - Des 2022",
+         "role": "Mobile Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "Rumah Siap Kerja",
+         "desc": "Aplikasi untuk membeli kursus online",
+         "stack": "Firebase, Sentry, React Native",
+         "link": "https://play.google.com/store/apps/details?id=com.rumahsiapkerja"
+      },
+      {
+         "img": "assets/img/projects/toyota-trust.png",
+         "date": "Des 2022 - Mei 2023",
+         "role": "Front-End Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "Website Toyota Trust",
+         "desc": "Website yang digunakan untuk jual beli mobil di Toyota Trust",
+         "stack": "Sentry, React Js, Next Js",
+         "link": "https://toyotatrust.astra.co.id/"
+      },
+      {
+         "img": "assets/img/projects/caris.png",
+         "date": "Jan 2023 - Feb 2023",
+         "role": "Mobile Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "Caris",
+         "desc": "Aplikasi Pendapatan Komposer dan Penulis",
+         "stack": "React Native",
+         "link": "https://play.google.com/store/apps/details?id=com.caris"
+      },
+      {
+         "img": "assets/img/projects/codemasters.png",
+         "date": "Mei 2023 - Nov 2023",
+         "role": "Mobile Developer",
+         "employer": "PT. Codemasters Nusantara Innovation",
+         "title": "Bootcamp React Native",
+         "desc": "Membuat materi dan mengajarkan ke peserta bootcamp terkait React Native dan React Js",
+         "stack": "React Native, Javascript, GIT",
+         "link": ""
+      },
+      {
+         "img": "assets/img/projects/jenius.png",
+         "date": "Jul 2023 - Jan 2024",
+         "role": "Mobile Developer",
+         "employer": "PT Bank SMBC Indonesia Tbk",
+         "title": "Jenius Daya",
+         "desc": "Aplikasi Jenius Daya untuk nasabah pensiun SMBC Indonesia, dengan fitur cek saldo dan manfaat pensiun, tampilan ramah lansia (teks besar & sederhana).",
+         "stack": "React Native, Typescript, Modular, Redux, Apollo Client - GraphQL",
+         "link": "https://play.google.com/store/apps/details?id=com.btpn.rlb"
+      },
+      {
+         "img": "assets/img/projects/csi.webp",
+         "date": "Apr 2024 - Sep 2025",
+         "role": "Front-End Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "CSI (PT Catur Sukses Internasional)",
+         "desc": "Aplikasi perusahaan distributor membuat Aplikasi Marketplace, Aplikasi Distributor & Admin Panel",
+         "stack": "React Native, React Js",
+         "link": "https://play.google.com/store/apps/details?id=com.csi.csiapp"
+      },
+      {
+         "img": "assets/img/projects/msl.png",
+         "date": "Apr 2024 - Agu 2024",
+         "role": "Front-End Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "MSL (PT Mitra Solusi Lelang)",
+         "desc": "Website untuk lelang, develop Website Admin Panel & Website Konduktor",
+         "stack": "React Js, Tailwind CSS",
+         "link": "https://mslelang.co.id/"
+      },
+      {
+         "img": "assets/img/projects/tomazz.png",
+         "date": "Apr 2024 - Sep 2025",
+         "role": "Front-End Developer",
+         "employer": "PT. Code Inovasi Teknologi",
+         "title": "TOMAZZ (PT TOMAZZ Indonesia)",
+         "desc": "Website Jual Beli Perusahaan",
+         "stack": "React Js, Tailwind CSS, Vite",
+         "link": "https://tomazz.co.id/"
+      },
+      {
+         "img": "assets/img/projects/CareMate+.png",
+         "date": "Jul 2025 - Okt 2025",
+         "role": "Full-Stack Engineer",
+         "employer": "UNJAYA",
+         "title": "CareMate⁺",
+         "desc": "Aplikasi Pendamping Intervensi Berbasis Pasangan untuk HIV Serodiskordan Untuk kebutuhan Riset Di UNJAYA",
+         "stack": "React Native, React Js, Tailwind CSS, Vite, Supabase, Vercel, Firebase, SMTP Gmail",
+         "link": "https://play.google.com/store/apps/details?id=com.caremateplus"
+      },
+      // {
+      //    "img": "assets/img/projects/bapenda.png",
+      //    "date": "Jul 2025 - Okt 2025",
+      //    "role": "Front-End Developer",
+      //    "employer": "Bapenda Jakarta",
+      //    "title": "Bapenda Jakarta",
+      //    "desc": "Website Perpajakan di Jakarta",
+      //    "stack": "React Js, Tailwind CSS",
+      //    "link": "https://pajakonline.jakarta.go.id/"
+      // },
+   ];
+
+    const I18N = {
+      en: {
+        skip: "Skip to projects", back: "Back to home", eyebrow: "Portfolio",
+        title: 'All <span class="grad-text">Projects</span>',
+        sub: "Mobile apps and web platforms I've built over the years, from booking and fintech to marketplaces and internal systems.",
+        search: "Search project, company or tech…", empty: "No projects match your search.",
+        rights: "All rights reserved.", home: "Home",
+        all: "All", mobile: "Mobile", web: "Web",
+        showing: (n, t) => `Showing ${n} of ${t} projects`,
+        view: "View project", play: "Google Play", site: "Visit site",
+        doc: "All Projects — Pandy Kartono | ONOTRAK",
+      },
+      id: {
+        skip: "Lewati ke daftar proyek", back: "Kembali ke beranda", eyebrow: "Portofolio",
+        title: 'Semua <span class="grad-text">Proyek</span>',
+        sub: "Aplikasi mobile dan platform web yang pernah saya bangun, mulai dari booking dan fintech hingga marketplace dan sistem internal.",
+        search: "Cari proyek, perusahaan, atau teknologi…", empty: "Tidak ada proyek yang cocok dengan pencarian.",
+        rights: "Hak cipta dilindungi.", home: "Beranda",
+        all: "Semua", mobile: "Mobile", web: "Web",
+        showing: (n, t) => `Menampilkan ${n} dari ${t} proyek`,
+        view: "Lihat proyek", play: "Google Play", site: "Kunjungi situs",
+        doc: "Semua Proyek — Pandy Kartono | ONOTRAK",
+      },
+    };
+
+    /* ---------- helpers ---------- */
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let lang = localStorage.getItem("lang");
+    if (lang !== "en" && lang !== "id") lang = (navigator.language || "en").toLowerCase().startsWith("id") ? "id" : "en";
+    const tr = (k) => I18N[lang][k];
+
+    // Dates in the data are Indonesian ("Des", "Agu", "Okt", "Mei"); show English when needed.
+    const MONTH_IDX = { jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, may: 4, jun: 5, jul: 6, agu: 7, aug: 7, sep: 8, okt: 9, oct: 9, nov: 10, des: 11, dec: 11 };
+    const MONTH_EN = { Mei: "May", Agu: "Aug", Okt: "Oct", Des: "Dec" };
+    const fmtDate = (d) => lang === "en" ? d.replace(/\b(Mei|Agu|Okt|Des)\b/g, (m) => MONTH_EN[m]) : d;
+    const startKey = (d) => {
+      const m = /([A-Za-z]{3})\s+(\d{4})/.exec(d);
+      return m ? +m[2] * 12 + (MONTH_IDX[m[1].toLowerCase()] ?? 0) : 0;
+    };
+
+    const isMobile = (p) => /react native|android|ios|flutter/i.test(p.stack);
+    const isWeb = (p) => /react js|next js|vite|laravel|website/i.test(p.stack + " " + p.desc);
+    const FILTERS = { all: () => true, mobile: isMobile, web: isWeb };
+
+    // newest first (stable for equal dates)
+    const items = projects.map((p, i) => ({ ...p, _i: i })).sort((a, b) => startKey(b.date) - startKey(a.date) || b._i - a._i);
+
+    let filter = "all", query = "";
+
+    /* ---------- render ---------- */
+    const initials = (t) => t.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+
+    function card(p, i) {
+      const stack = p.stack.split(",").map((s) => s.trim()).filter(Boolean);
+      const thumb = p.img
+        ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">`
+        : "";
+      const isPlay = /play\.google/.test(p.link || "");
+      return `
+      <article class="p-card reveal" style="--d:${(i % 3) * 60}ms">
+        <div class="p-thumb ${p.img ? "" : "noimg"}" data-initials="${esc(initials(p.title))}">${thumb}</div>
+        <div class="p-body">
+          <div class="p-tags">
+            ${isMobile(p) ? `<span class="tag"><i class="fas fa-mobile-alt"></i> ${esc(tr("mobile"))}</span>` : ""}
+            ${isWeb(p) ? `<span class="tag web"><i class="fas fa-globe"></i> ${esc(tr("web"))}</span>` : ""}
+          </div>
+          <h3>${esc(p.title)}</h3>
+          <ul class="p-meta">
+            <li><i class="far fa-calendar-alt"></i>${esc(fmtDate(p.date))}</li>
+            <li><i class="fas fa-user-tag"></i>${esc(p.role)}</li>
+            ${p.employer ? `<li><i class="fas fa-building"></i>${esc(p.employer)}</li>` : ""}
+          </ul>
+          <p class="p-desc">${esc(p.desc)}</p>
+          <div class="p-stack">${stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
+          ${p.link ? `<a class="p-link" href="${esc(p.link)}" target="_blank" rel="noopener">
+              <i class="${isPlay ? "fab fa-google-play" : "fas fa-arrow-up-right-from-square"}"></i>
+              ${esc(isPlay ? tr("play") : tr("site"))}</a>` : ""}
+        </div>
+      </article>`;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+    function render(instant) {
+      const q = query.trim().toLowerCase();
+      const list = items.filter((p) => FILTERS[filter](p) &&
+        (!q || [p.title, p.employer, p.stack, p.desc, p.role].join(" ").toLowerCase().includes(q)));
+      const box = $("project-list");
+      box.innerHTML = list.map(card).join("");
+      box.querySelectorAll(".reveal").forEach((el) => instant || reduceMotion ? el.classList.add("in") : io.observe(el));
+      $("empty").hidden = list.length > 0;
+      $("count").textContent = tr("showing")(list.length, items.length);
+    }
+
+    function renderChips() {
+      $("chips").innerHTML = Object.keys(FILTERS).map((k) => {
+        const n = items.filter(FILTERS[k]).length;
+        return `<button type="button" class="chip ${k === filter ? "active" : ""}" data-f="${k}" role="tab" aria-selected="${k === filter}">${esc(tr(k))} <b>${n}</b></button>`;
+      }).join("");
+    }
+
+    function applyLang(instant) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => { const v = I18N[lang][el.dataset.i18n]; if (typeof v === "string") el.innerHTML = v; });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = I18N[lang][el.dataset.i18nPh]; });
+      document.title = tr("doc");
+      renderChips(); render(instant);
+    }
+
+    $("chips").addEventListener("click", (e) => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      filter = b.dataset.f; renderChips(); render(true);
+    });
+    $("search").addEventListener("input", (e) => { query = e.target.value; render(true); });
+    $("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "id" : "en";
+      localStorage.setItem("lang", lang);
+      applyLang(true);
+    });
+
+    /* ---------- theme / scroll ---------- */
+    const root = document.documentElement, themeIcon = $("themeIcon");
+    const syncTheme = () => {
+      const light = root.getAttribute("data-theme") === "light";
+      themeIcon.className = light ? "fas fa-sun" : "fas fa-moon";
+      document.querySelector('meta[name="theme-color"]').content = light ? "#f6f7fb" : "#07090f";
+    };
+    $("themeBtn").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      syncTheme();
+    });
+    syncTheme();
+
+    const bar = $("progress"), toTop = $("toTop");
+    const onScroll = () => {
+      const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      toTop.classList.toggle("show", y > 600);
+      bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+
+    $("year").textContent = new Date().getFullYear();
+    applyLang(false);
+  </script>
 </body>
 
 </html>
